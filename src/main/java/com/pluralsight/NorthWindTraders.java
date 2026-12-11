@@ -20,14 +20,19 @@ public class NorthWindTraders {
         Scanner sc = new Scanner(System.in);
 
         try(
-                Connection connection = dataSource.getConnection();
+                Connection connection = dataSource.getConnection()
         ){
             while(true){
                 System.out.println("What do you want to do? \n" +
-                        "1) Display All Proudcts");
+                        "1) Display All Products \n" +
+                        "0) Exit");
 
                 switch(sc.nextInt()){
                     case 1 -> displayAllProducts(connection);
+                    case 0 -> {
+                        System.out.println("Goodbye!");
+                        System.exit(0);
+                    }
                 }
             }
         } catch (Exception e) {
@@ -41,7 +46,10 @@ public class NorthWindTraders {
 
         String sql = """
                 Select
-                    productName
+                    productID,
+                    productName,
+                    unitPrice,
+                    unitsInStock
                 From
                     Products""";
 
@@ -54,7 +62,7 @@ public class NorthWindTraders {
             printResults(resultSet);
 
         } catch (SQLException e) {
-            System.out.println("Can't get all the films: " + e.getMessage() );
+            System.out.println("Can't get all the products: " + e.getMessage() );
         }
     }
 
