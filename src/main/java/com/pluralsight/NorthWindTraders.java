@@ -26,11 +26,13 @@ public class NorthWindTraders {
                 System.out.println("What do you want to do? \n" +
                         "1) Display All Products \n" +
                         "2) Display All Customers \n" +
+                        "3) Display All Categories \n" +
                         "0) Exit");
 
                 switch(sc.nextInt()){
                     case 1 -> displayAllProducts(connection);
                     case 2 -> displayAllCustomers(connection);
+                    case 3 -> displayAllCategories(connection);
                     case 0 -> {
                         System.out.println("Goodbye!");
                         System.exit(0);
@@ -108,6 +110,30 @@ public class NorthWindTraders {
                     Customers
                 ORDER BY 
                     Country""";
+
+        try(
+                PreparedStatement stmt = connection.prepareStatement(sql);
+                ResultSet resultSet = stmt.executeQuery()
+        ) {
+
+            //print results
+            printResults(resultSet);
+
+        } catch (SQLException e) {
+            System.out.println("Can't get all the products: " + e.getMessage() );
+        }
+    }
+
+    public static void displayAllCategories(Connection connection){
+
+        String sql = """
+                Select
+                    categoryID,
+                    CategoryName
+                From
+                    Categories
+                ORDER BY 
+                    CategoryId""";
 
         try(
                 PreparedStatement stmt = connection.prepareStatement(sql);
