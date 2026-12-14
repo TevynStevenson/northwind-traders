@@ -27,12 +27,14 @@ public class NorthWindTraders {
                         "1) Display All Products \n" +
                         "2) Display All Customers \n" +
                         "3) Display All Categories \n" +
+                        "4) Display By Product Id \n" +
                         "0) Exit");
 
                 switch(sc.nextInt()){
                     case 1 -> displayAllProducts(connection);
                     case 2 -> displayAllCustomers(connection);
                     case 3 -> displayAllCategories(connection);
+                    case 4 -> displayByCategoryId(connection);
                     case 0 -> {
                         System.out.println("Goodbye!");
                         System.exit(0);
@@ -142,6 +144,48 @@ public class NorthWindTraders {
 
             //print results
             printResults(resultSet);
+
+        } catch (SQLException e) {
+            System.out.println("Can't get all the products: " + e.getMessage() );
+        }
+    }
+
+    public static void displayByCategoryId(Connection connection){
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Please enter categoryId");
+        int userInput = scanner.nextInt();
+
+        String sql = """
+                Select
+                ProductId,
+                ProductName,
+                UnitPrice,
+                UnitsInStock
+                From
+                products
+                Where
+                categoryId = ?
+                """;
+
+
+        try(
+                PreparedStatement stmt = connection.prepareStatement(sql);
+
+        )
+        {stmt.setInt(1,userInput);
+
+
+            try(
+                    //print results
+                    ResultSet resultSet = stmt.executeQuery()
+                    ){printResults(resultSet);
+
+            } catch (SQLException e) {
+                System.out.println("Error printing products" + e.getMessage());
+            }
+
 
         } catch (SQLException e) {
             System.out.println("Can't get all the products: " + e.getMessage() );
